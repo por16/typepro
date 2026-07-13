@@ -136,8 +136,8 @@ const nextMonth = () => {
                 <AppInput type="select" :placeholder="currentYear" class="app-calendar__header--select"
                 :model-value="currentYear.toString()" @open-select="toggleYearDropdown" invisible-select>
                     <template #dropdown>
-                        <AppDropdown type="default" :options="yearOptions"
-                    :isOpened="isYearDropdownOpen" @close="isYearDropdownOpen = false" @update:model-value="updateYear" />
+                        <AppDropdown type="default" :options="yearOptions" textWithoutOverflow
+                        :isOpened="isYearDropdownOpen" @close="isYearDropdownOpen = false" @update:model-value="updateYear" />
                     </template>
                 </AppInput>
             </div>

@@ -11,7 +11,8 @@ const props = defineProps<{
     isOpened: boolean,
     showActions?: boolean,
     disableClickOutside?: boolean,
-    placement?: 'down' | 'up'
+    placement?: 'down' | 'up',
+    textWithoutOverflow: boolean
 }>()
 
 const emit = defineEmits<{
@@ -123,7 +124,7 @@ onBeforeUnmount(() => {
         </div>
 
         <template v-else>
-            <span class="app-select__option-label">{{ option }}</span>
+            <span class="app-select__option-label" :class="{ 'app-select__option-label--no-overflow': props.textWithoutOverflow }">{{ option }}</span>
             <div v-if="type === 'default' && showActions" class="app-select__actions">
                 <button class="app-select__icon" @click.stop="startEdit(option, index)">
                     <AppIcons name="edit" />
@@ -251,6 +252,12 @@ onBeforeUnmount(() => {
         top: auto;
         bottom: 100%;
     }
+}
+
+.app-select__option-label--no-overflow {
+    text-overflow: clip;
+    overflow: visible;
+    white-space: normal;
 }
 
 .app-select__add-trigger {

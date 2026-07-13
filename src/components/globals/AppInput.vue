@@ -145,7 +145,7 @@ const handleFileChange = (event: Event) => {
             <AppIcons v-if="type === 'calendar' && !modelValue" name="calendar" class="app-input__icon" @click="$emit('click')"/>
             <button v-if="type === 'calendar' && modelValue" class="app-input__button--clear"
             @click.stop="$emit('update:modelValue', '')">
-                <AppIcons name="close" :width="20" :height="20"/>
+                <AppIcons name="close" :width="16" :height="16"/>
             </button>
 
             <label v-if="type === 'file'" for="file" class="app-input__file--label">Загрузить</label>
@@ -296,7 +296,7 @@ const handleFileChange = (event: Event) => {
 
 .app-input__button--clear {
     position: absolute;
-    right: 4px;
+    right: 7px;
     top: 50%;
     transform: translateY(-50%);
     background: transparent;

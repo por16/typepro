@@ -62,8 +62,6 @@ const currentPage = ref(1)
 const itemsPerPage = ref(10)
 const selectedPerPage = ref('10 /стр.')
 
-const dataCount = computed(() => fakeData.length)
-
 const totalPagesNumber = computed(() => {
     return Math.ceil(dataCount.value / itemsPerPage.value)
 })
@@ -122,6 +120,7 @@ const setSortByObject = () => {
     else {
         sortByObjectUp.value = !sortByObjectUp.value
     }
+    currentPage.value = 1
 }
 
 const setSortByCity = () => {
@@ -138,6 +137,7 @@ const setSortByCity = () => {
     else {
         sortByCityUp.value = !sortByCityUp.value
     }
+    currentPage.value = 1
 }
 
 const setSortByAddress = () => {
@@ -154,6 +154,7 @@ const setSortByAddress = () => {
     else {
         sortByAddressUp.value = !sortByAddressUp.value
     }
+    currentPage.value = 1
 }
 
 const setSortByTask = () => {
@@ -170,6 +171,7 @@ const setSortByTask = () => {
     else {
         sortByTaskUp.value = !sortByTaskUp.value
     }
+    currentPage.value = 1
 }
 
 const setSortByType = () => {
@@ -186,6 +188,7 @@ const setSortByType = () => {
     else {
         sortByTypeUp.value = !sortByTypeUp.value
     }
+    currentPage.value = 1
 }
 
 const setSortByDate = () => {
@@ -202,6 +205,7 @@ const setSortByDate = () => {
     else {
         sortByDateUp.value = !sortByDateUp.value
     }
+    currentPage.value = 1
 }
 
 const setSortByState = () => {
@@ -218,6 +222,7 @@ const setSortByState = () => {
     else {
         sortByStateUp.value = !sortByStateUp.value
     }
+    currentPage.value = 1
 }
 
 const sortedData = computed<FakeDataItem[]>(() => {
@@ -284,6 +289,8 @@ const sortedData = computed<FakeDataItem[]>(() => {
     }
 })
 
+const dataCount = computed(() => sortedData.value.length)
+
 const paginatedData = computed(() => {
     const start = (currentPage.value - 1) * itemsPerPage.value
     return sortedData.value.slice(start, start + itemsPerPage.value)
@@ -338,7 +345,7 @@ const paginatedData = computed(() => {
                 </td>
             </thead>
 
-            <tr v-for="line in paginatedData" :key="line.object" class="inspector-checks__row">
+            <tr v-for="(line, index) in paginatedData" :key="index" class="inspector-checks__row">
                 <td>{{ line.object }}</td>
                 <td>{{ line.city }}</td>
                 <td>{{ line.address }}</td>

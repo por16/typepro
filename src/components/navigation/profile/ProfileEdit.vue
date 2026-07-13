@@ -48,6 +48,7 @@ onMounted(() => {
         data.activities = companyStore.company.value.activities || ''
         data.siteLink = companyStore.company.value.siteLink || ''
         data.VKGroupLink = companyStore.company.value.VKGroupLink || ''
+        logoBase64.value = companyStore.company.value.logo || ''
     }
 })
 

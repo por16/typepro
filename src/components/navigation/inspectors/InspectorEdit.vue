@@ -71,12 +71,24 @@ const displayDate = computed({
   }
 })
 
+const calendarWrapper = ref<HTMLElement | null>(null)
+
 const toggleCalendar = () => {
     isCalendarOpen.value = !isCalendarOpen.value
 }
 
 const closeCalendar = () => {
     isCalendarOpen.value = false
+}
+
+const handleClickOutside = (event: MouseEvent) => {
+    const target = event.target as HTMLElement
+    if (target.closest('.app-calendar') || target.closest('.app-select')) {
+        return
+    }
+    if (calendarWrapper.value && !calendarWrapper.value.contains(target)) {
+        closeCalendar()
+    }
 }
 
 watch(inspector, (newVal) => {
@@ -143,21 +155,12 @@ watch(city, (newCity) => {
     previousCity.value = newCity
 }, { immediate: true })
 
-let closeTimer: number | null = null
-
-const onBlur = () => {
-    if (closeTimer) clearTimeout(closeTimer)
-    closeTimer = setTimeout(() => {
-        closeCalendar()
-    }, 150)
-}
-
-const onCalendarMouseDown = () => {
-    if (closeTimer) {
-        clearTimeout(closeTimer)
-        closeTimer = null
-    }
-}
+onMounted(() => {
+    document.addEventListener('mousedown', handleClickOutside)
+})
+onBeforeUnmount(() => {
+    document.removeEventListener('mousedown', handleClickOutside)
+})
 </script>
 
 <template>
@@ -183,12 +186,12 @@ const onCalendarMouseDown = () => {
             <AppAutocomplete type="address" label="Адрес проживания" :city-filter="city" v-model="address"
             placeholder="Введите адрес" class="inspetor-edit__wrapper--input" />
 
-            <div class="inspetor-edit__wrapper--input">
+            <div class="inspetor-edit__wrapper--input" ref="calendarWrapper">
                 <AppInput type="calendar" label="Дата рождения" placeholder="ДД.ММ.ГГ" v-model="displayDate"
-                @click="toggleCalendar" @blur="onBlur">
+                @click="toggleCalendar" >
                     <template #dropdown>
                         <AppCalendar v-if="isCalendarOpen" v-model="selectedDate" 
-                        @close="isCalendarOpen = false" @mousedown="onCalendarMouseDown" />
+                        @close="isCalendarOpen = false"/>
                     </template>
                 </AppInput>
             </div>
@@ -214,8 +217,10 @@ const onCalendarMouseDown = () => {
                 </template>
             </AppInput>
 
-            <AppInput type="input" label="Дата регистрации анкеты" placeholder=" " 
-            :model-value="inspector?.registrationDate ?? ''" class="inspetor-edit__wrapper--input" disabled />
+            <div class="inspetor-edit__fake-input--wrapper inspetor-edit__wrapper--input">
+                <span class="inspetor-edit__fake-input--label">Дата регистрации анкеты</span>
+                <div class="inspetor-edit__fake-input">{{ inspector?.registrationDate ?? '' }}</div>
+            </div>
 
             <AppInput type="textarea" label="Заметка" placeholder="Необязательный комментарий" 
             v-model="note" class="inspetor-edit__wrapper--input"></AppInput>
@@ -257,6 +262,22 @@ const onCalendarMouseDown = () => {
 
     &--element + &--element {
         margin-left: 12px;
+    }
+}
+
+.inspetor-edit__fake-input {
+    background-color: var(--other-gray);
+    width: 100%;
+    max-width: 409px;
+    padding: 11px 14px;
+    font-size: 14px;
+    border: 1px solid var(--border-gray);
+    border-radius: 8px;
+    box-sizing: border-box;
+    margin-top: 8px;
+
+    &--label {
+        font-size: 12px;
     }
 }
 </style>

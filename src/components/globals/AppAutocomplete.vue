@@ -187,6 +187,7 @@ watch(
   (newVal) => {
     if (newVal !== inputValue.value) {
       inputValue.value = newVal || ''
+      previousValidValue.value = newVal || ''
     }
   }
 )
