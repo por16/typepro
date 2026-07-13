@@ -12,7 +12,7 @@ const props = defineProps<{
     showActions?: boolean,
     disableClickOutside?: boolean,
     placement?: 'down' | 'up',
-    textWithoutOverflow: boolean
+    textWithoutOverflow?: boolean
 }>()
 
 const emit = defineEmits<{
